@@ -1,0 +1,92 @@
+{
+  "config": {
+    "shadows": false,
+    "size": 224,
+    "shots": 5,
+    "cal": 12,
+    "seed": 42,
+    "k": 5,
+    "batch": 4,
+    "device": "cuda",
+    "weights": "official-pth",
+    "torch": "2.14.1+cu130",
+    "pixel_quantile": 0.995,
+    "category": "leather",
+    "references": [
+      "train/good/045.png",
+      "train/good/113.png",
+      "train/good/009.png",
+      "train/good/085.png",
+      "train/good/105.png"
+    ],
+    "calibration": [
+      "train/good/200.png",
+      "train/good/213.png",
+      "train/good/132.png",
+      "train/good/191.png",
+      "train/good/044.png",
+      "train/good/126.png",
+      "train/good/196.png",
+      "train/good/029.png",
+      "train/good/078.png",
+      "train/good/115.png",
+      "train/good/140.png",
+      "train/good/021.png"
+    ]
+  },
+  "metrics": {
+    "cls_auc": 0.9904891304347826,
+    "patch_auc": 1.0,
+    "image": {
+      "tp": 92,
+      "fp": 5,
+      "fn": 0,
+      "tn": 27,
+      "precision": 0.9484536082474226,
+      "recall": 1.0,
+      "f1": 0.9735449735449735,
+      "iou": 0.9484536082474226
+    },
+    "pixel": {
+      "tp": 40337,
+      "fp": 1934495,
+      "fn": 0,
+      "tn": 4246992,
+      "precision": 0.02042553493157899,
+      "recall": 1.0,
+      "f1": 0.04003336692853056,
+      "iou": 0.02042553493157899
+    },
+    "pixel_threshold": 0.12318594753742218,
+    "pixel_auc": 0.9885623530788746,
+    "threshold": 0.15379194915294647,
+    "false_alarms": 5,
+    "missed": 0,
+    "counts": {
+      "color": [
+        19,
+        19
+      ],
+      "cut": [
+        19,
+        19
+      ],
+      "fold": [
+        17,
+        17
+      ],
+      "glue": [
+        19,
+        19
+      ],
+      "good": [
+        5,
+        32
+      ],
+      "poke": [
+        18,
+        18
+      ]
+    }
+  }
+}

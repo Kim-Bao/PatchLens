@@ -1,0 +1,100 @@
+{
+  "config": {
+    "shadows": false,
+    "size": 224,
+    "shots": 5,
+    "cal": 12,
+    "seed": 42,
+    "k": 5,
+    "batch": 4,
+    "device": "cuda",
+    "weights": "official-pth",
+    "torch": "2.14.1+cu130",
+    "pixel_quantile": 0.995,
+    "category": "zipper",
+    "references": [
+      "train/good/045.png",
+      "train/good/113.png",
+      "train/good/009.png",
+      "train/good/085.png",
+      "train/good/105.png"
+    ],
+    "calibration": [
+      "train/good/197.png",
+      "train/good/209.png",
+      "train/good/132.png",
+      "train/good/231.png",
+      "train/good/044.png",
+      "train/good/126.png",
+      "train/good/193.png",
+      "train/good/029.png",
+      "train/good/078.png",
+      "train/good/115.png",
+      "train/good/140.png",
+      "train/good/021.png"
+    ]
+  },
+  "metrics": {
+    "cls_auc": 0.9585084033613446,
+    "patch_auc": 0.9734768907563025,
+    "image": {
+      "tp": 114,
+      "fp": 7,
+      "fn": 5,
+      "tn": 25,
+      "precision": 0.9421487603305785,
+      "recall": 0.957983193277311,
+      "f1": 0.95,
+      "iou": 0.9047619047619048
+    },
+    "pixel": {
+      "tp": 109374,
+      "fp": 557842,
+      "fn": 47412,
+      "tn": 6861948,
+      "precision": 0.16392592503776887,
+      "recall": 0.6976005510696108,
+      "f1": 0.2654702294411907,
+      "iou": 0.15305025831621488
+    },
+    "pixel_threshold": 0.12603430449962616,
+    "pixel_auc": 0.8980584853268785,
+    "threshold": 0.15958651900291443,
+    "false_alarms": 7,
+    "missed": 5,
+    "counts": {
+      "broken_teeth": [
+        17,
+        19
+      ],
+      "combined": [
+        16,
+        16
+      ],
+      "fabric_border": [
+        17,
+        17
+      ],
+      "fabric_interior": [
+        16,
+        16
+      ],
+      "good": [
+        7,
+        32
+      ],
+      "rough": [
+        17,
+        17
+      ],
+      "split_teeth": [
+        17,
+        18
+      ],
+      "squeezed_teeth": [
+        14,
+        16
+      ]
+    }
+  }
+}

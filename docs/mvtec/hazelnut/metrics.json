@@ -1,0 +1,88 @@
+{
+  "config": {
+    "shadows": false,
+    "size": 224,
+    "shots": 5,
+    "cal": 12,
+    "seed": 42,
+    "k": 5,
+    "batch": 4,
+    "device": "cuda",
+    "weights": "official-pth",
+    "torch": "2.14.1+cu130",
+    "pixel_quantile": 0.995,
+    "category": "hazelnut",
+    "references": [
+      "train/good/344.png",
+      "train/good/306.png",
+      "train/good/356.png",
+      "train/good/240.png",
+      "train/good/072.png"
+    ],
+    "calibration": [
+      "train/good/097.png",
+      "train/good/382.png",
+      "train/good/340.png",
+      "train/good/085.png",
+      "train/good/254.png",
+      "train/good/075.png",
+      "train/good/151.png",
+      "train/good/188.png",
+      "train/good/245.png",
+      "train/good/068.png",
+      "train/good/034.png",
+      "train/good/221.png"
+    ]
+  },
+  "metrics": {
+    "cls_auc": 0.8685714285714285,
+    "patch_auc": 0.9957142857142858,
+    "image": {
+      "tp": 69,
+      "fp": 1,
+      "fn": 1,
+      "tn": 39,
+      "precision": 0.9857142857142858,
+      "recall": 0.9857142857142858,
+      "f1": 0.9857142857142858,
+      "iou": 0.971830985915493
+    },
+    "pixel": {
+      "tp": 115962,
+      "fp": 196989,
+      "fn": 1946,
+      "tn": 5204463,
+      "precision": 0.3705436314311186,
+      "recall": 0.9834956067442413,
+      "f1": 0.5382828257040007,
+      "iou": 0.3682537464631292
+    },
+    "pixel_threshold": 0.2323203980922699,
+    "pixel_auc": 0.9934531356564453,
+    "threshold": 0.3264698088169098,
+    "false_alarms": 1,
+    "missed": 1,
+    "counts": {
+      "crack": [
+        18,
+        18
+      ],
+      "cut": [
+        16,
+        17
+      ],
+      "good": [
+        1,
+        40
+      ],
+      "hole": [
+        18,
+        18
+      ],
+      "print": [
+        17,
+        17
+      ]
+    }
+  }
+}

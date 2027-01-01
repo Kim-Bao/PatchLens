@@ -1,0 +1,92 @@
+{
+  "config": {
+    "shadows": false,
+    "size": 224,
+    "shots": 5,
+    "cal": 12,
+    "seed": 42,
+    "k": 5,
+    "batch": 4,
+    "device": "cuda",
+    "weights": "official-pth",
+    "torch": "2.14.1+cu130",
+    "pixel_quantile": 0.995,
+    "category": "wood",
+    "references": [
+      "train/good/180.png",
+      "train/good/066.png",
+      "train/good/073.png",
+      "train/good/231.png",
+      "train/good/165.png"
+    ],
+    "calibration": [
+      "train/good/192.png",
+      "train/good/009.png",
+      "train/good/210.png",
+      "train/good/208.png",
+      "train/good/159.png",
+      "train/good/246.png",
+      "train/good/204.png",
+      "train/good/061.png",
+      "train/good/240.png",
+      "train/good/077.png",
+      "train/good/081.png",
+      "train/good/182.png"
+    ]
+  },
+  "metrics": {
+    "cls_auc": 0.7868421052631579,
+    "patch_auc": 0.9771929824561403,
+    "image": {
+      "tp": 60,
+      "fp": 9,
+      "fn": 0,
+      "tn": 10,
+      "precision": 0.8695652173913043,
+      "recall": 1.0,
+      "f1": 0.9302325581395349,
+      "iou": 0.8695652173913043
+    },
+    "pixel": {
+      "tp": 132164,
+      "fp": 516001,
+      "fn": 21010,
+      "tn": 3294729,
+      "precision": 0.20390486990195397,
+      "recall": 0.8628357293013175,
+      "f1": 0.32985790033930706,
+      "iou": 0.1975028953562222
+    },
+    "pixel_threshold": 0.20549724996089935,
+    "pixel_auc": 0.9263889053956642,
+    "threshold": 0.23451319336891174,
+    "false_alarms": 9,
+    "missed": 0,
+    "counts": {
+      "color": [
+        8,
+        8
+      ],
+      "combined": [
+        11,
+        11
+      ],
+      "good": [
+        9,
+        19
+      ],
+      "hole": [
+        10,
+        10
+      ],
+      "liquid": [
+        10,
+        10
+      ],
+      "scratch": [
+        21,
+        21
+      ]
+    }
+  }
+}

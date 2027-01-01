@@ -1,0 +1,92 @@
+{
+  "config": {
+    "shadows": false,
+    "size": 224,
+    "shots": 5,
+    "cal": 12,
+    "seed": 42,
+    "k": 5,
+    "batch": 4,
+    "device": "cuda",
+    "weights": "official-pth",
+    "torch": "2.14.1+cu130",
+    "pixel_quantile": 0.995,
+    "category": "screw",
+    "references": [
+      "train/good/273.png",
+      "train/good/146.png",
+      "train/good/072.png",
+      "train/good/132.png",
+      "train/good/283.png"
+    ],
+    "calibration": [
+      "train/good/139.png",
+      "train/good/033.png",
+      "train/good/154.png",
+      "train/good/166.png",
+      "train/good/053.png",
+      "train/good/099.png",
+      "train/good/314.png",
+      "train/good/311.png",
+      "train/good/317.png",
+      "train/good/227.png",
+      "train/good/038.png",
+      "train/good/019.png"
+    ]
+  },
+  "metrics": {
+    "cls_auc": 0.5253125640500103,
+    "patch_auc": 0.6579217052674728,
+    "image": {
+      "tp": 57,
+      "fp": 14,
+      "fn": 62,
+      "tn": 27,
+      "precision": 0.8028169014084507,
+      "recall": 0.4789915966386555,
+      "f1": 0.6,
+      "iou": 0.42857142857142855
+    },
+    "pixel": {
+      "tp": 9736,
+      "fp": 276984,
+      "fn": 10285,
+      "tn": 7731155,
+      "precision": 0.033956473214285715,
+      "recall": 0.48628939613405925,
+      "f1": 0.06348026510965277,
+      "iou": 0.032780592919311125
+    },
+    "pixel_threshold": 0.1748664677143097,
+    "pixel_auc": 0.81535972222883,
+    "threshold": 0.22311735153198242,
+    "false_alarms": 14,
+    "missed": 62,
+    "counts": {
+      "good": [
+        14,
+        41
+      ],
+      "manipulated_front": [
+        7,
+        24
+      ],
+      "scratch_head": [
+        10,
+        24
+      ],
+      "scratch_neck": [
+        19,
+        25
+      ],
+      "thread_side": [
+        9,
+        23
+      ],
+      "thread_top": [
+        12,
+        23
+      ]
+    }
+  }
+}

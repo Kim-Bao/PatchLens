@@ -1,0 +1,84 @@
+{
+  "config": {
+    "shadows": false,
+    "size": 224,
+    "shots": 5,
+    "cal": 12,
+    "seed": 42,
+    "k": 5,
+    "batch": 4,
+    "device": "cuda",
+    "weights": "official-pth",
+    "torch": "2.14.1+cu130",
+    "pixel_quantile": 0.995,
+    "category": "bottle",
+    "references": [
+      "train/good/037.png",
+      "train/good/204.png",
+      "train/good/100.png",
+      "train/good/085.png",
+      "train/good/195.png"
+    ],
+    "calibration": [
+      "train/good/167.png",
+      "train/good/064.png",
+      "train/good/201.png",
+      "train/good/168.png",
+      "train/good/080.png",
+      "train/good/003.png",
+      "train/good/104.png",
+      "train/good/042.png",
+      "train/good/013.png",
+      "train/good/061.png",
+      "train/good/073.png",
+      "train/good/005.png"
+    ]
+  },
+  "metrics": {
+    "cls_auc": 0.9928571428571429,
+    "patch_auc": 0.9992063492063492,
+    "image": {
+      "tp": 63,
+      "fp": 1,
+      "fn": 0,
+      "tn": 19,
+      "precision": 0.984375,
+      "recall": 1.0,
+      "f1": 0.9921259842519685,
+      "iou": 0.984375
+    },
+    "pixel": {
+      "tp": 237544,
+      "fp": 359067,
+      "fn": 3031,
+      "tn": 3564966,
+      "precision": 0.3981555821129681,
+      "recall": 0.9874010183934324,
+      "f1": 0.5674820171383659,
+      "iou": 0.3961430320090988
+    },
+    "pixel_threshold": 0.10420660674571991,
+    "pixel_auc": 0.9867712133397555,
+    "threshold": 0.1742241531610489,
+    "false_alarms": 1,
+    "missed": 0,
+    "counts": {
+      "broken_large": [
+        20,
+        20
+      ],
+      "broken_small": [
+        22,
+        22
+      ],
+      "contamination": [
+        21,
+        21
+      ],
+      "good": [
+        1,
+        20
+      ]
+    }
+  }
+}

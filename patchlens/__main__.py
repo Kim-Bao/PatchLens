@@ -12,6 +12,7 @@ from sklearn.metrics import roc_auc_score
 from .demo import generate
 from .model import Encoder, score
 from .report import gallery
+from .metrics import binary_metrics, calibrate, resize_grid
 
 
 def files(folder):
@@ -23,7 +24,7 @@ def read(path):
         return image.convert('RGB')
 
 
-def evaluate(args):
+def evaluate(args, encoder=None):
     root, out = args.root, args.out
     normal = files(root/'train'/'good')
     random.Random(args.seed).shuffle(normal)
@@ -40,7 +41,7 @@ def evaluate(args):
         raise ValueError('Need shots + cal normal training images and both good and defective tests')
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f'Choose an empty output directory: {out}')
-    encoder = Encoder(args.device, args.weights, args.size)
+    encoder = encoder or Encoder(args.device, args.weights, args.size)
     if not 1 <= args.k <= encoder.side**2:
         raise ValueError('k outside patch grid')
     out.mkdir(exist_ok=True, parents=True)
@@ -62,8 +63,14 @@ def evaluate(args):
                 pairs.append(encoder(extra))
     bank = (torch.cat([a for a, _ in pairs]), torch.cat([b for _, b in pairs]).flatten(0, 1))
     del pairs
-    calibration = [score(f, bank, args.k)[1].cpu().numpy() for _, f in batches(cal)]
-    threshold = float(np.quantile(np.concatenate(calibration), .95, method='higher'))
+    calibration, normal_maps = [], []
+    for _, f in batches(cal):
+        _, values, grids = score(f, bank, args.k)
+        calibration.extend(values.tolist())
+        normal_maps.extend(resize_grid(g, encoder.side, args.size) for g in grids.cpu().numpy())
+    threshold, pixel_threshold = calibrate(calibration, normal_maps, args.pixel_quantile)
+    del normal_maps
+    (out/'masks').mkdir()
     if args.predict:
         with (out/'predictions.csv').open('w', encoding='utf8', newline='') as f:
             writer = csv.writer(f)
@@ -75,6 +82,8 @@ def evaluate(args):
                     relative = np.clip(grid / max(2 * threshold, 1e-8), 0, 1)
                     view = Image.fromarray((relative.reshape(encoder.side, -1)*255).astype('uint8'))
                     view.resize(read(path).size, Image.Resampling.BILINEAR).save(out/name)
+                    prediction = resize_grid(grid, encoder.side, args.size) > pixel_threshold
+                    Image.fromarray(prediction).resize(read(path).size, Image.Resampling.NEAREST).save(out/'masks'/name)
                     writer.writerow([path.name, value, threshold, int(value > threshold), name])
         return
     rows, masks, maps = [], [], []
@@ -89,24 +98,33 @@ def evaluate(args):
                     raise FileNotFoundError(mask_path)
                 with Image.open(mask_path) as im:
                     mask = np.array(im.convert('L').resize(mask.shape, Image.Resampling.NEAREST)) > 0
-            grid = Image.fromarray(h.reshape(encoder.side, encoder.side))
-            heatmap = np.array(grid.resize(mask.shape, Image.Resampling.BILINEAR))
+            heatmap = resize_grid(h, encoder.side, args.size)
+            predicted = heatmap > pixel_threshold
+            dest = out/'masks'/label
+            dest.mkdir(exist_ok=True)
+            Image.fromarray(predicted).save(dest/(path.name+'.png'))
+            counts = binary_metrics(mask, predicted)
             masks.append(mask)
             maps.append(heatmap)
             rows.append(dict(path=path.relative_to(root).as_posix(), label=label,
-                             cls=float(g), patch=float(s), flagged=int(s > threshold)))
+                             cls=float(g), patch=float(s), flagged=int(s > threshold),
+                             **{'pixel_'+key: value for key, value in counts.items()}))
     y = np.array([r['label'] != 'good' for r in rows])
     flags = np.array([r['flagged'] for r in rows])
     stats = {name+'_auc': float(roc_auc_score(y, [r[name] for r in rows]))
              for name in ('cls', 'patch')}
-    stats.update(pixel_auc=float(roc_auc_score(np.ravel(masks), np.ravel(maps))),
+    stats.update(image=binary_metrics(y, flags),
+                 pixel=binary_metrics(masks, np.asarray(maps) > pixel_threshold),
+                 pixel_threshold=pixel_threshold,
+                 pixel_auc=float(roc_auc_score(np.ravel(masks), np.ravel(maps))),
                  threshold=threshold, false_alarms=int(flags[~y].sum()),
                  missed=int((1-flags[y]).sum()), counts={})
     for label in sorted({r['label'] for r in rows}):
         group = [r for r in rows if r['label'] == label]
         stats['counts'][label] = [sum(r['flagged'] for r in group), len(group)]
     config = {key: getattr(args, key) for key in ('shadows', 'size', 'shots', 'cal', 'seed', 'k', 'batch', 'device')}
-    config.update(weights=encoder.source, torch=str(torch.__version__))
+    config.update(weights=encoder.source, torch=str(torch.__version__),
+                  pixel_quantile=args.pixel_quantile, category=root.name)
     for name, paths in [('references', refs), ('calibration', cal)]:
         config[name] = [p.relative_to(root).as_posix() for p in paths]
     with (out/'scores.csv').open('w', encoding='utf-8', newline='') as f:
@@ -116,13 +134,16 @@ def evaluate(args):
     np.savez_compressed(out/'maps.npz', heatmaps=np.array(maps))
     (out/'metrics.json').write_text(json.dumps(dict(config=config, metrics=stats), indent=2),
                                     encoding='utf8')
-    gallery(root, rows, masks, maps, out, threshold)
+    gallery(root, rows, masks, maps, out, threshold, pixel_threshold)
     print(json.dumps(stats, indent=2))
+    return stats
 
 
 def main():
     parser = argparse.ArgumentParser(description='PatchLens | DINOv2 visual inspection')
-    parser.add_argument('command', choices=['demo', 'eval'])
+    parser.add_argument('command', choices=['demo', 'eval', 'benchmark'])
+    parser.add_argument('--pixel-quantile', type=float, default=.995)
+    parser.add_argument('--categories', nargs='+', help='benchmark only: MVTec AD category names')
     parser.add_argument('--shadows', action='store_true', help='augment normal bank with left/right shading')
     parser.add_argument('--shift', action='store_true', help='demo only: relight test images')
     parser.add_argument('root', type=Path)
@@ -137,6 +158,9 @@ def main():
         parser.error('shots, cal and batch must be positive')
     if args.command == 'demo':
         generate(args.root, args.shift)
+    elif args.command == 'benchmark':
+        from .benchmark import run
+        run(args, evaluate)
     else:
         evaluate(args)
 

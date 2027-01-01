@@ -1,0 +1,92 @@
+{
+  "config": {
+    "shadows": false,
+    "size": 224,
+    "shots": 5,
+    "cal": 12,
+    "seed": 42,
+    "k": 5,
+    "batch": 4,
+    "device": "cuda",
+    "weights": "official-pth",
+    "torch": "2.14.1+cu130",
+    "pixel_quantile": 0.995,
+    "category": "carpet",
+    "references": [
+      "train/good/203.png",
+      "train/good/005.png",
+      "train/good/205.png",
+      "train/good/252.png",
+      "train/good/243.png"
+    ],
+    "calibration": [
+      "train/good/194.png",
+      "train/good/082.png",
+      "train/good/009.png",
+      "train/good/006.png",
+      "train/good/048.png",
+      "train/good/244.png",
+      "train/good/113.png",
+      "train/good/251.png",
+      "train/good/148.png",
+      "train/good/089.png",
+      "train/good/124.png",
+      "train/good/133.png"
+    ]
+  },
+  "metrics": {
+    "cls_auc": 0.9418138041733546,
+    "patch_auc": 1.0,
+    "image": {
+      "tp": 89,
+      "fp": 2,
+      "fn": 0,
+      "tn": 26,
+      "precision": 0.978021978021978,
+      "recall": 1.0,
+      "f1": 0.9888888888888889,
+      "iou": 0.978021978021978
+    },
+    "pixel": {
+      "tp": 93735,
+      "fp": 1010152,
+      "fn": 389,
+      "tn": 4766316,
+      "precision": 0.08491358264025213,
+      "recall": 0.9958671539671072,
+      "f1": 0.15648437284799555,
+      "iou": 0.08488367038675114
+    },
+    "pixel_threshold": 0.11362575739622116,
+    "pixel_auc": 0.9900959602651881,
+    "threshold": 0.15165092051029205,
+    "false_alarms": 2,
+    "missed": 0,
+    "counts": {
+      "color": [
+        19,
+        19
+      ],
+      "cut": [
+        17,
+        17
+      ],
+      "good": [
+        2,
+        28
+      ],
+      "hole": [
+        17,
+        17
+      ],
+      "metal_contamination": [
+        17,
+        17
+      ],
+      "thread": [
+        19,
+        19
+      ]
+    }
+  }
+}

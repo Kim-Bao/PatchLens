@@ -1,0 +1,88 @@
+{
+  "config": {
+    "shadows": false,
+    "size": 224,
+    "shots": 5,
+    "cal": 12,
+    "seed": 42,
+    "k": 5,
+    "batch": 4,
+    "device": "cuda",
+    "weights": "official-pth",
+    "torch": "2.14.1+cu130",
+    "pixel_quantile": 0.995,
+    "category": "transistor",
+    "references": [
+      "train/good/172.png",
+      "train/good/030.png",
+      "train/good/061.png",
+      "train/good/136.png",
+      "train/good/199.png"
+    ],
+    "calibration": [
+      "train/good/160.png",
+      "train/good/045.png",
+      "train/good/047.png",
+      "train/good/042.png",
+      "train/good/126.png",
+      "train/good/003.png",
+      "train/good/110.png",
+      "train/good/044.png",
+      "train/good/013.png",
+      "train/good/175.png",
+      "train/good/077.png",
+      "train/good/005.png"
+    ]
+  },
+  "metrics": {
+    "cls_auc": 0.7070833333333333,
+    "patch_auc": 0.8579166666666665,
+    "image": {
+      "tp": 29,
+      "fp": 9,
+      "fn": 11,
+      "tn": 51,
+      "precision": 0.7631578947368421,
+      "recall": 0.725,
+      "f1": 0.7435897435897436,
+      "iou": 0.5918367346938775
+    },
+    "pixel": {
+      "tp": 92544,
+      "fp": 72166,
+      "fn": 147994,
+      "tn": 4704896,
+      "precision": 0.5618602392083055,
+      "recall": 0.38473754666622323,
+      "f1": 0.4567277321541377,
+      "iou": 0.2959476054031928
+    },
+    "pixel_threshold": 0.18997958302497864,
+    "pixel_auc": 0.9036707303344091,
+    "threshold": 0.24438734352588654,
+    "false_alarms": 9,
+    "missed": 11,
+    "counts": {
+      "bent_lead": [
+        8,
+        10
+      ],
+      "cut_lead": [
+        2,
+        10
+      ],
+      "damaged_case": [
+        10,
+        10
+      ],
+      "good": [
+        9,
+        60
+      ],
+      "misplaced": [
+        9,
+        10
+      ]
+    }
+  }
+}

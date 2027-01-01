@@ -8,7 +8,7 @@
 
 从左到右为输入、标注、局部异常距离、叠加图和判定。白色标注只用于评测。暖色表示该区域与正常参考特征的距离较大。
 
-[方法与公式](docs/METHOD.md) · [接入自己的图片](docs/DATA.md) · [实验记录与失败案例](docs/EXPERIMENTS.md)
+[真实工业数据评测](docs/MVTEC.md) · [分类成绩](docs/mvtec/summary.csv) · [方法与公式](docs/METHOD.md) · [接入自己的图片](docs/DATA.md) · [合成实验](docs/EXPERIMENTS.md)
 
 ## 快速复现
 
@@ -28,6 +28,17 @@ python -m patchlens eval data/ring --out runs/base
 
 打开 runs/base/gallery.png 查看结果。metrics.json 保存配置、划分和指标，scores.csv 记录逐图分数，maps.npz 存放与表格行顺序相同的浮点热图。为保留实验记录，重复运行请指定新的空输出目录。
 
+## MVTec AD 真实工业实验
+
+实测 15 类、1725 张测试图。按类别宏平均，图像 F1 为 89.45%，像素 F1 为 34.27%，前景 IoU 为 22.24%。
+
+~~~bash
+python -m patchlens.download bottle screw toothbrush
+python -m patchlens benchmark data/mvtec --categories bottle screw toothbrush --out runs/three
+~~~
+
+每类独立校准图像和像素两套阈值，输出图像 F1、像素 F1（Dice）、前景 IoU、AUROC、精确率、召回率及混淆计数。新版预览新增预测掩码列，便于与标注逐图比较。[下载地址与评估口径](docs/MVTEC.md)
+
 ## 合成零件实验
 
 固定同一批测试零件，仅改变光照或参考库增强。每组有 24 张正常图、36 张异常图。下表中误报和漏报均按局部特征阈值统计。
@@ -41,7 +52,7 @@ python -m patchlens eval data/ring --out runs/base
 
 **侧光下，增强参考库消除了这批图的 21 次误报，也漏掉了 4 处污渍。** 即使所有异常图都排在正常图前面，正常光照下校准的阈值仍可能过高。详见[失败样本与复现实验](docs/EXPERIMENTS.md)。
 
-这些数字来自固定种子的程序合成图，增强方式针对已观察到的光照问题设计。尚未在真实产线或 MVTec AD 上验证。
+这些数字来自固定种子的程序合成图，增强方式针对已观察到的光照问题设计。它们与 MVTec AD 的结果分开报告，均未在实际生产线上验证。
 
 ## 开发与参考
 
@@ -51,4 +62,4 @@ python -m unittest discover -s tests -v
 
 - [DINOv2 官方仓库](https://github.com/facebookresearch/dinov2) 与[论文](https://arxiv.org/abs/2304.07193)提供视觉表征和预训练模型背景。模型通过 [timm](https://github.com/huggingface/pytorch-image-models) 加载。
 - [PatchCore](https://github.com/amazon-science/patchcore-inspection) 与[论文](https://arxiv.org/abs/2106.08265)提供正常局部特征记忆库思路。这里使用 DINOv2 最后一层、全量余弦近邻与 top-k 均值，未实现原论文的核心集采样与加权打分。
-- 仓库仅包含项目代码、文档和合成实验记录，不分发预训练权重或第三方数据集。
+- 仓库包含代码、文档、合成示例和实验记录，不分发预训练权重或第三方数据集。
